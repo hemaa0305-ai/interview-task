@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelly - Primary School Dynamic Template</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Shelly Color Palette Variables */
+        :root {
+            --shelly-bg-light: #f5fcff;
+            --shelly-primary: #f37335;      /* Orange */
+            --shelly-secondary: #135e9e;    /* Deep Blue */
+            --shelly-accent: #fdc12a;       /* Yellow */
+            --shelly-text: #494949;
+            --shelly-subtext: #677784;
+            --shelly-divider: #c9e2f8;
+        }
+
+        /* Smooth Scrolling Configuration */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--shelly-text);
+            background-color: #ffffff;
+            overflow-x: hidden;
+            padding-top: 110px; /* Space for fixed navbar */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Fixed Navigation Header Wrapper */
+        .fixed-header-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1050;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Top Mini Info Header Bar */
+        .top-header-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--shelly-divider);
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--shelly-subtext);
+        }
+        .top-header-bar i {
+            color: var(--shelly-primary);
+            margin-right: 6px;
+        }
+        .top-header-bar .social-networks a {
+            color: var(--shelly-subtext);
+            margin-left: 15px;
+        }
+
+        /* Navbar Menu Styling */
+        .navbar-shelly {
+            padding: 10px 0;
+            background-color: #ffffff !important;
+        }
+        .navbar-brand-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--shelly-text) !important;
+            text-decoration: none;
+        }
+        .navbar-brand-logo span {
+            color: var(--shelly-primary);
+        }
+        .nav-link-shelly {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--shelly-text) !important;
+            padding: 10px 18px !important;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+        .nav-link-shelly:hover {
+            color: var(--shelly-primary) !important;
+        }
+
+        /* Action UI Buttons */
+        .btn-shelly-main {
+            background-color: var(--shelly-primary);
+            color: #ffffff !important;
+            font-weight: 600;
+            padding: 10px 28px;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(243, 115, 53, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-shelly-main:hover {
+            background-color: transparent;
+            border-color: var(--shelly-primary);
+            color: var(--shelly-primary) !important;
+        }
+
+        /* Layout Section Standard Spacing */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .section-title span {
+            color: var(--shelly-primary);
+        }
+        .section-subtitle {
+            color: var(--shelly-subtext);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            font-size: 16px;
+        }
+
+        /* 1. Home / Hero Area Layout */
+        #home {
+            background-color: #ffffff;
+            padding-top: 60px;
+        }
+        .hero-title-text {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .hero-title-text span {
+            color: var(--shelly-primary);
+        }
+        .hero-description-paragraph {
+            font-size: 16px;
+            color: var(--shelly-subtext);
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+        .image-layers-grid {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+        .layer-blob-card {
+            position: absolute;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+        }
+        .layer-one {
+            width: 65%;
+            height: 260px;
+            left: 0;
+            top: 0;
+            border: 10px solid var(--shelly-bg-light);
+        }
+        .layer-two {
+            width: 55%;
+            height: 220px;
+            right: 0;
+            bottom: 0;
+            border: 10px solid rgba(19, 94, 158, 0.08);
+        }
+        .layer-blob-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About & Dynamic Blocks Layout */
+        .feature-item-box {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+            border-bottom: 5px solid transparent;
+            height: 100%;
+        }
+        .box-primary { border-color: var(--shelly-primary); }
+        .box-secondary { border-color: var(--shelly-secondary); }
+        .box-accent { border-color: var(--shelly-accent); }
+        .feature-icon-wrapper {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+        .icon-wrapper-primary { background-color: rgba(243, 115, 53, 0.1); color: var(--shelly-primary); }
+        .icon-wrapper-secondary { background-color: rgba(13, 94, 158, 0.1); color: var(--shelly-secondary); }
+        .icon-wrapper-accent { background-color: rgba(253, 193, 42, 0.1); color: var(--shelly-accent); }
+
+        /* Classes Cards Grid Design */
+        #classes { background-color: var(--shelly-bg-light); }
+        .class-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+        .class-img { height: 200px; width: 100%; object-fit: cover; }
+        .class-content { padding: 25px; }
+        .class-price { color: var(--shelly-primary); font-weight: 700; font-size: 18px; }
+
+        /* Teachers UI Section Setup */
+        .teacher-card {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .teacher-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--shelly-bg-light);
+        }
+
+        /* Blog Section UI */
+        #blog { background-color: #fafafa; }
+        .blog-card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+        .blog-content { padding: 20px; }
+
+        /* Contacts UI Design Footer Layout */
+        #contacts {
+            background-color: #1a252f;
+            color: #ffffff;
+        }
+        #contacts h2, #contacts h3 { color: #ffffff; }
+        #contacts .form-control {
+            border-radius: 20px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #ffffff;
+        }
+        #contacts .form-control::placeholder { color: #cccccc; }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-header-wrapper">
+        <div class="top-header-bar d-none d-lg-block">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <span class="mr-4"><i class="fas fa-phone-alt"></i> +2 342 5446 67</span>
+                        <span><i class="far fa-clock"></i> Mon - Fri 8 AM - 5 PM</span>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <div class="social-networks">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-light navbar-shelly">
+            <div class="container">
+                <a class="navbar-brand-logo" href="#home">Shelly<span>.</span></a>
+                
+                <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#shellyMainNavigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="shellyMainNavigation">
+                    <ul class="navbar-nav ml-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link-shelly" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link-shelly" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link-shelly" href="#classes">Classes</a></li>
+                        <li class="nav-item"><a class="nav-link-shelly" href="#teachers">Teachers</a></li>
+                        <li class="nav-item"><a class="nav-link-shelly" href="#blog">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link-shelly" href="#contacts">Contacts</a></li>
+                        <li class="nav-item ml-lg-3 mt-3 mt-lg-0">
+                            <a href="#contacts" class="btn btn-shelly-main">Get Started</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <section id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 pr-lg-5">
+                    <h1 class="hero-title-text">The smarter way to Learn <span>Anything</span></h1>
+                    <p class="hero-description-paragraph">
+                        More than a pixel-perfect WordPress theme: bold design, innovative features, developed for education/academic websites.
+                    </p>
+                    <div class="hero-cta-buttons">
+                        <a href="#classes" class="btn btn-shelly-main mr-3">Our Classes</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="image-layers-grid">
+                        <div class="layer-blob-card layer-one">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=600" alt="Classroom Image">
+                        </div>
+                        <div class="layer-blob-card layer-two">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=600" alt="Learning Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Welcome to <span>Shelly</span></h2>
+            <p class="section-subtitle">Our curriculum is driven by professionals matching comprehensive international standard benchmarks for multi-tiered growth metrics.</p>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-item-box box-primary">
+                        <div class="feature-icon-wrapper icon-wrapper-primary"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>Certified Teachers</h3>
+                        <p>High quality specialized training methodologies built explicitly to encourage abstract analytical abilities from custom frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-item-box box-secondary">
+                        <div class="feature-icon-wrapper icon-wrapper-secondary"><i class="fas fa-book-open"></i></div>
+                        <h3>Creative Lessons</h3>
+                        <p>Interactive game-based problem solving modules built explicitly to encourage learning interests effectively.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-item-box box-accent">
+                        <div class="feature-icon-wrapper icon-wrapper-accent"><i class="fas fa-bus"></i></div>
+                        <h3>Safe Transport</h3>
+                        <p>Fully certified transit routes ensures door to door safety monitoring networks active for absolute peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="classes">
+        <div class="container">
+            <h2 class="section-title">Our School <span>Classes</span></h2>
+            <p class="section-subtitle">Select the perfect educational path optimized exclusively for your child's multi-tiered structural mental growth.</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="class-card">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=400" class="class-img" alt="Class">
+                        <div class="class-content">
+                            <span class="class-price">$120/Mo</span>
+                            <h4 class="mt-2">Preschool Alpha Class</h4>
+                            <p class="text-muted small">Age: 2-3 Years | Time: 8am - 12pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="class-card">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400" class="class-img" alt="Class">
+                        <div class="class-content">
+                            <span class="class-price">$150/Mo</span>
+                            <h4 class="mt-2">Creative Art & Drawing</h4>
+                            <p class="text-muted small">Age: 4-6 Years | Time: 1pm - 3pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="class-card">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=400" class="class-img" alt="Class">
+                        <div class="class-content">
+                            <span class="class-price">$180/Mo</span>
+                            <h4 class="mt-2">Basic Scientific Logic</h4>
+                            <p class="text-muted small">Age: 5-7 Years | Time: 9am - 1pm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="teachers">
+        <div class="container">
+            <h2 class="section-title">Our Expert <span>Teachers</span></h2>
+            <p class="section-subtitle">Highly professional certified faculties aiming towards standard global knowledge benchmarking platforms.</p>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="teacher-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300" class="teacher-img" alt="Teacher">
+                        <h4>Amanda Linda</h4>
+                        <p class="text-muted">Preschool Teacher</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="teacher-card">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=300" class="teacher-img" alt="Teacher">
+                        <h4>Jack Peterson</h4>
+                        <p class="text-muted">Mathematics Faculty</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="teacher-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" class="teacher-img" alt="Teacher">
+                        <h4>Mila Kunis</h4>
+                        <p class="text-muted">Art & Crafts Specialist</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="teacher-card">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&q=80&w=300" class="teacher-img" alt="Teacher">
+                        <h4>Elon Tusk</h4>
+                        <p class="text-muted">Science Mentor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <div class="container">
+            <h2 class="section-title">Latest School <span>News</span></h2>
+            <p class="section-subtitle">Stay upgraded with our institutional events, programs, and annual academic notification systems.</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <span class="text-secondary small"><i class="far fa-calendar-alt"></i> May 15, 2026</span>
+                            <h4 class="mt-2">Annual Campus Sports Day Celebration Events</h4>
+                            <p class="text-muted">Detailed documentation metrics regarding incoming structural athletic platforms scheduling timelines.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <span class="text-secondary small"><i class="far fa-calendar-alt"></i> April 28, 2026</span>
+                            <h4 class="mt-2">Creative Visual Arts Interactive Workshop Systems</h4>
+                            <p class="text-muted">Promoting custom theoretical knowledge implementations via empirical craftsmanship metrics directly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-5">
+                    <h3>Contact Institutional Desk</h3>
+                    <p class="mt-4"><i class="fas fa-map-marker-alt text-warning mr-2"></i> 123 Education Boulevard, NY, USA</p>
+                    <p><i class="fas fa-phone text-warning mr-2"></i> +2 342 5446 67</p>
+                    <p><i class="fas fa-envelope text-warning mr-2"></i> support@shellyschool.edu</p>
+                </div>
+                <div class="col-md-6">
+                    <h3>Send Instant Message</h3>
+                    <form class="mt-4">
+                        <div class="form-group"><input type="text" class="form-control" placeholder="Your Name"></div>
+                        <div class="form-group"><input type="email" class="form-control" placeholder="Your Email"></div>
+                        <div class="form-group"><textarea class="form-control" rows="4" placeholder="Your Message"></textarea></div>
+                        <button type="button" class="btn btn-shelly-main">Submit Query</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Mobile-la menu option click panna, menu bar automatic-ha close aagurathukaana patch setup
+        $('.navbar-nav text-center .nav-link-shelly, .nav-link-shelly').on('click', function(){
+            $('.navbar-collapse').collapse('hide');
+        });
+    </script>
+</body>
+</html>
